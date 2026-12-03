@@ -62,6 +62,10 @@ class MetricsAlert(BaseModel):
     increase_ratio: float
 
 
+class HealthStatus(BaseModel):
+    status: Literal["ok"]
+
+
 def _year_for_month(month: int, today: date) -> int:
     if month < today.month:
         return today.year
@@ -240,9 +244,9 @@ def detect_outcome_alerts(
     return alerts
 
 
-@router.get("/health")
-def health() -> dict[str, str]:
-    return {"status": "ok"}
+@router.get("/health", response_model=HealthStatus)
+def health() -> HealthStatus:
+    return HealthStatus(status="ok")
 
 
 @router.get("/api/metrics", response_model=list[FinancialMovement])
