@@ -110,15 +110,19 @@ export interface CategoryEntry {
   total_amount: number;
 }
 
-/**
- * Array response containing ranked category totals.
- * @see GET /api/metrics/categories/top
- */
-export interface TopCategoriesResponse extends Array<CategoryEntry> {
+export interface TopCategoriesResponse {
   /**
-   * Category entry at this response-array index.
-   * Valid values: a CategoryEntry object.
+   * Ranked category rows for the selected operation type and business type.
+   * At most `limit` rows are returned; fewer rows are returned if there are fewer categories.
    * @see GET /api/metrics/categories/top
    */
-  [index: number]: CategoryEntry;
+  categories: CategoryEntry[];
+
+  /**
+   * Total income of the whole business group in the selected date range.
+   * This is the denominator for category percentages and the value used by the comparison chart.
+   * Must be 0 if the group has no income; it must never be a default or estimated value.
+   * @see GET /api/metrics/categories/top
+   */
+  group_income_total: number;
 }

@@ -4,6 +4,9 @@ export interface DateRangeFilter {
   /**
    * Optional inclusive start date for filtering results.
    * Valid format: YYYY-MM-DD.
+   * If both dates are present, start_date must be less than or equal to end_date.
+   * Invalid values, impossible dates, and inverted ranges are rejected by the UI
+   * and must not be sent to the API.
    * @see GET /api/metrics
    * @see GET /api/metrics/alerts
    * @see GET /api/metrics/categories/top
@@ -13,6 +16,9 @@ export interface DateRangeFilter {
   /**
    * Optional inclusive end date for filtering results.
    * Valid format: YYYY-MM-DD.
+   * If both dates are present, end_date must be greater than or equal to start_date.
+   * Invalid values, impossible dates, and inverted ranges are rejected by the UI
+   * and must not be sent to the API.
    * @see GET /api/metrics
    * @see GET /api/metrics/alerts
    * @see GET /api/metrics/categories/top
@@ -23,7 +29,8 @@ export interface DateRangeFilter {
 export interface AlertsParams extends DateRangeFilter {
   /**
    * Minimum relative outcome increase that triggers an alert.
-   * Valid values: non-negative per the API declaration; the recorded decision specifies 0.01–1.0. Default is 0.3.
+   * Valid values: 0.01–1.0 inclusive. Default is 0.3.
+   * UI input step: 0.01. NaN and Infinity are invalid.
    * @see GET /api/metrics/alerts
    */
   threshold?: number;
@@ -31,6 +38,7 @@ export interface AlertsParams extends DateRangeFilter {
   /**
    * Time grouping used to calculate alert periods.
    * Valid values: "day", "week", "month".
+   * The UI of this feature sends "month"; no UI selector is defined.
    * @see GET /api/metrics/alerts
    */
   group_by?: "day" | "week" | "month";
